@@ -1,19 +1,16 @@
-# Bot Minutas — Slack Bot (PoC)
+# Slack Bot (PoC)
 
 Prueba de concepto de un chatbot de Slack hardcodeado. Responde por mensaje directo (DM) o por mención en un canal, entregando links a documentos/templates según palabras clave.
 
 ## Repositorio
 
 ```
-bot-minutas/
+Proyecto-Chatbot-OpenDev-Pro/
 ├── bot.py              # Código principal del bot
-├── .env                # Variables de entorno (tokens y links) — NO subir a git
-├── .env.example        # Plantilla de referencia para .env
+├── .env                # Variables de entorno (tokens y links)
 ├── requirements.txt    # Dependencias de Python
 └── README.md           # Este archivo
 ```
-
-> Si vas a subir este proyecto a un repositorio Git, agregá un archivo `.gitignore` con la línea `.env` para no exponer tus tokens.
 
 ## Requisitos previos
 
@@ -21,13 +18,13 @@ bot-minutas/
 - Una app de Slack ya creada en [api.slack.com/apps](https://api.slack.com/apps) con la siguiente configuración:
 
   **Socket Mode** (Settings → Socket Mode)
-  Permite que el bot reciba mensajes en tiempo real a través de una conexión directa (WebSocket), sin necesidad de tener un servidor con una URL pública. Ideal para correr el bot localmente, como en esta PoC. Al activarlo, genera un **App-Level Token** (`xapp-...`).
+  Permite que el bot reciba mensajes en tiempo real a través de una conexión directa (WebSocket), sin necesidad de tener un servidor con una URL pública. Ideal para correr el bot localmente. Al activarlo, genera un **App-Level Token** (`xapp-...`).
 
   **Bot Token Scopes** (OAuth & Permissions → Scopes → Bot Token Scopes)
   Son los permisos que tiene el bot para actuar dentro de Slack. Cada uno habilita una capacidad puntual:
   - `chat:write` → le permite al bot **enviar mensajes**. Sin este scope, el bot podría "escuchar" pero nunca "responder".
   - `im:history` → le permite **leer el historial de mensajes directos (DMs)** donde participa el bot. Es lo que le permite ver qué texto le escribiste para poder interpretarlo.
-  - `im:read` → le permite **ver información básica de las conversaciones de DM** (por ejemplo, que existen y quién participa), necesario para que el bot pueda operar en esos canales de mensaje directo.
+  - `im:read` → le permite **ver información básica de las conversaciones de DM**, necesario para que el bot pueda operar en esos canales de mensaje directo.
   - `app_mentions:read` → le permite **detectar cuándo lo mencionan** (`@NombreDelBot`) en un canal.
 
   **Event Subscriptions** (Event Subscriptions → Subscribe to bot events)
@@ -52,7 +49,7 @@ bot-minutas/
    pip install -r requirements.txt
    ```
 
-3. Renombrá `.env.example` a `.env` y completá con tus valores reales:
+3. Creá un archivo `.env` y completá con tus valores reales:
    ```
    SLACK_BOT_TOKEN=xoxb-...
    SLACK_APP_TOKEN=xapp-...
@@ -106,5 +103,4 @@ Dejá esa terminal abierta mientras quieras que el bot esté activo. Para detene
 ## Próximos pasos (si la PoC se aprueba)
 
 - Alojar el bot en un servidor (Railway, Render, etc.) para que corra 24/7.
-- Mover las respuestas hardcodeadas a una fuente editable (base de datos, hoja de cálculo) para no depender de tocar código.
-- Evaluar integrar una IA para entender preguntas más variadas, no solo palabras clave exactas.
+- Integrar una IA para entender preguntas más variadas, no solo palabras clave exactas.
